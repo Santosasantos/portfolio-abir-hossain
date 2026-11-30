@@ -34,6 +34,8 @@
   --focus: color-mix(in srgb, var(--info) 70%, transparent);
   --info: #2F5A94;           /* presentation rule + slide icon, as on the reference */
   --kw-bg: #EFE9DC;
+  --link-underline: #D67757; /* underline under text links (client request) */
+  --social-hover: #2B6CB0;   /* profile/social button text on hover (client request) */
   --award: #1F6B4F;           /* award card rule + event line (green, as in the client sample) */          /* keyword pills */
 
   --font: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -69,7 +71,7 @@
   --bg: #161513; --surface: #1D1C19; --surface-alt: #22211D; --ink: #EDEAE2; --muted: #B0ADA4;
   --line: #34322C; --dark: #EDEAE2; --on-dark: #161513; --chip-bg: #1E2A25; --chip-ink: #BCD8CC;
   --btn-bg: #1D1C19; --badge-bg: #322A1B; --badge-ink: #E4CB98; --badge-line: #4A3F28;
-  --footer-bg: #0E0D0C; --info: #8FB3E6; --kw-bg: #2A2721; --award: #6CC3A0; --link-hover: #F0A889;
+  --footer-bg: #0E0D0C; --info: #8FB3E6; --kw-bg: #2A2721; --award: #6CC3A0; --link-hover: #F0A889; --social-hover: #8FB3E6;
   color-scheme: dark;
 }
 
@@ -84,13 +86,13 @@ body {
 img { max-width: 100%; display: block; }
 a {
   color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-color: var(--link-underline);
   transition: color .18s var(--ease), text-decoration-color .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:hover { color: var(--link-hover); text-decoration-color: var(--link-underline); }
 /* Text links inside cards and lists: quiet by default, clear on hover. */
-.text-link { font-size: var(--text-sm); color: var(--muted); text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent); }
+.text-link { font-size: var(--text-sm); color: var(--muted); text-decoration-color: var(--link-underline); }
 .text-link:hover { color: var(--link-hover); }
 h1, h2, h3, h4 { font-family: var(--font); font-weight: 400; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0 0 var(--space-4); }
@@ -200,8 +202,9 @@ code { font-family: var(--font-code); font-size: 0.85em; background: var(--surfa
   display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: var(--radius-pill);
   border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.86rem; text-decoration: none;
 }
-.social { transition: color .18s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease); }
-.social:hover { border-color: color-mix(in srgb, var(--ink) 45%, var(--line)); color: var(--ink); background: var(--btn-bg); }
+.social { transition: color .18s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease); }
+.social:hover { border-color: color-mix(in srgb, var(--social-hover) 45%, var(--line)); color: var(--social-hover); background: var(--btn-bg); box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--social-hover) 45%, transparent); transform: translateY(-3px); }
+.social:active { transform: translateY(-1px); }
 .social svg { width: 15px; height: 15px; flex: none; }
 
 /* ---------- 5. Sections ---------- */
@@ -227,7 +230,7 @@ code { font-family: var(--font-code); font-size: 0.85em; background: var(--surfa
 .meta-list li { display: flex; align-items: center; gap: var(--space-3); color: var(--muted); min-width: 0; }
 .meta-list svg { width: 16px; height: 16px; flex: none; }
 .meta-list a { text-decoration-color: transparent; overflow-wrap: anywhere; }
-.meta-list a:hover { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.meta-list a:hover { color: var(--ink); text-decoration-color: var(--link-underline); }
 .hero-lead { font-size: var(--text-lg); max-width: 62ch; }
 .hero-tagline { margin-bottom: var(--space-5); }
 .hero .chip-row, .hero .btn-row { margin-bottom: var(--space-5); }
@@ -503,7 +506,7 @@ ol.pipeline { list-style: none; margin: var(--space-5) 0 0; padding: 0; display:
 .contact-card .btn-row { justify-content: center; margin: var(--space-5) 0; }
 .contact-lines { display: grid; gap: var(--space-1); }
 .contact-lines a { text-decoration: none; overflow-wrap: anywhere; }
-.contact-lines a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.contact-lines a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--link-underline); }
 .contact-note { margin: var(--space-4) 0 0; }
 
 .site-footer { background: var(--footer-bg); color: var(--footer-ink); padding: var(--space-7) 0 var(--space-6); font-size: var(--text-sm); }
@@ -513,7 +516,7 @@ ol.pipeline { list-style: none; margin: var(--space-5) 0 0; padding: 0; display:
 .site-footer h4 { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--footer-muted); font-weight: 600; margin-bottom: var(--space-3); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .site-footer a { color: var(--footer-ink); text-decoration: none; }
-.site-footer a:hover { color: #FFFFFF; text-decoration: underline; text-decoration-color: color-mix(in srgb, #FFFFFF 45%, transparent); }
+.site-footer a:hover { color: #FFFFFF; text-decoration: underline; text-decoration-color: var(--link-underline); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid color-mix(in srgb, var(--footer-ink) 15%, transparent); color: var(--footer-muted); }
 
 .to-top { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 40; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s, transform .25s; box-shadow: var(--shadow-2); }

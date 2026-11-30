@@ -24,6 +24,8 @@ Derived (not editable): `--subtle`, `--chip-line`, `--btn-line`, `--footer-bg`, 
 
 Contrast (WCAG AA): ink on bg 17.6:1 · muted on bg 6.9:1 · chip-ink on chip-bg 9.1:1 · on-dark on dark 16.9:1 · badge ink on badge bg 6.0:1.
 
+Fixed link colors (client request, in `app/site.css`): `--link-underline: #D67757` is the underline under every text link, and `--social-hover: #2B6CB0` is the text and icon color of the profile buttons (Google Scholar, GitHub, LinkedIn…) on hover (`#8FB3E6` in dark mode); they also lift 3px with a soft blue shadow.
+
 ### Typography (editable)
 One serif family for everything, as on the reference: Source Serif 4 (default), Newsreader, Fraunces, Lora, Merriweather, Libre Baskerville or EB Garamond. Monospace only inside BibTeX blocks.
 
