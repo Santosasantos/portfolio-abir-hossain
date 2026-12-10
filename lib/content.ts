@@ -163,3 +163,14 @@ export function withEmailTemplate(url: string, settings: Settings) {
 }
 
 export const isExternal = (url: string) => /^https?:\/\//i.test(url);
+
+/** Navbar logo and name only, for the browser-tab icon. Never throws: a failed lookup falls back to the initials icon. */
+export async function getBrand(): Promise<{ logo: string | null; name: string }> {
+  if (!isSupabaseConfigured) return { logo: null, name: "" };
+  try {
+    const { data } = await createPublicClient().from("site_settings").select("logo_url, full_name").eq("id", 1).maybeSingle();
+    return { logo: (data?.logo_url as string | null) || null, name: (data?.full_name as string | null) ?? "" };
+  } catch {
+    return { logo: null, name: "" };
+  }
+}
